@@ -1,0 +1,11 @@
+{
+  "name": "focus",
+  "version": "1.0.0",
+  "description": "A minimal focus timer with a task list. No build step, no dependencies.",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/lib.test.mjs"
+  },
+  "license": "MIT"
+}

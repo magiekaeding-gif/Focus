@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Focus</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="theme-color" content="#000000">
+<meta name="color-scheme" content="dark">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="preload" href="fonts/doto-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- Main screen: what you are doing now (clock, task or break), the big time, the progress dots and the buttons -->
+<main id="main">
+  <div id="titleRow">
+    <i id="taskDot"></i>
+    <div id="titleText" role="heading" aria-level="1" aria-label="Task title"></div>
+  </div>
+  <div id="infoText"></div>
+  <div id="timeDisplay" class="d" role="timer" aria-live="off">00:00:00</div>
+  <div id="prog" class="cue" aria-hidden="true" hidden></div>
+  <div id="sessionWrap" class="l" hidden>session <b id="sessionDisplay" class="d">00:00:00</b></div>
+  <div id="buttonRow"></div>
+</main>
+
+<!-- Dock: tasks and settings, always within thumb reach -->
+<footer id="dock">
+  <button class="k pill" id="btnTasks" aria-label="Tasks"><span data-ic="list"></span><span>Tasks</span><b class="d" id="count"></b></button>
+  <button class="k z" id="btnSettings" aria-label="Settings" data-ic="cfg"></button>
+</footer>
+
+<!-- Page: tasks (paused, upcoming, history) -->
+<section id="pg-tasks" class="page" hidden aria-label="Tasks">
+  <header class="ph">
+    <button class="k z sm" id="tBack" aria-label="Back" data-ic="back" data-sz="24"></button>
+    <h1 class="d">Tasks</h1>
+    <button class="k s on" id="tNew"><b>+ New</b></button>
+  </header>
+  <p class="l" id="tSum"></p>
+  <div id="tList" class="list"></div>
+</section>
+
+<!-- Page: settings -->
+<section id="pg-settings" class="page" hidden aria-label="Settings">
+  <header class="ph">
+    <button class="k z sm" id="sBack" aria-label="Back" data-ic="back" data-sz="24"></button>
+    <h1 class="d">Settings</h1>
+  </header>
+  <div class="k card">
+    <p class="l">Break length</p>
+    <div class="seg full" data-k="breakMin"><button class="k c sm" data-v="5">5</button><button class="k c sm" data-v="10">10</button><button class="k c sm" data-v="15">15</button><button class="k c sm" data-v="20">20</button><button class="k c sm" data-v="30">30</button></div>
+    <p class="l">Minutes. Applies to the next break.</p>
+  </div>
+  <div class="k card">
+    <p class="l">When a timer ends</p>
+    <div class="srow"><span>Sound</span><div class="seg" data-k="sound"><button class="k c" data-v="on">On</button><button class="k c" data-v="off">Off</button></div></div>
+    <div class="srow"><span>Vibration</span><div class="seg" data-k="vibrate"><button class="k c" data-v="on">On</button><button class="k c" data-v="off">Off</button></div></div>
+  </div>
+  <div class="k card">
+    <p class="l">While a task or break runs</p>
+    <div class="srow"><span>Keep screen on</span><div class="seg" data-k="wake"><button class="k c" data-v="on">On</button><button class="k c" data-v="off">Off</button></div></div>
+    <p class="l">Timers stop being reliable when the phone locks, so the screen stays on while one runs.</p>
+  </div>
+</section>
+
+<!-- Dialog (new / edit task, timer ended, switch task). Filled in by app.js -->
+<div id="popup" class="scrim" hidden><div id="popupBox" class="box" role="dialog" aria-modal="true"></div></div>
+<!-- Small message bar, e.g. "Task deleted  Undo" -->
+<div id="toast" class="k" role="status" hidden></div>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
