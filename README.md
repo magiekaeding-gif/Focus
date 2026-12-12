@@ -47,8 +47,8 @@ There is no account, no analytics, no tracking code and no network request. Task
 No build step and no dependencies. Serve the folder with any static web server (a service worker needs `http://localhost` or `https://`):
 
 ```bash
-git clone https://github.com/magiekaeding-gif/focus.git
-cd focus
+git clone https://github.com/magiekaeding-gif/Focus.git
+cd Focus
 python3 -m http.server 8000
 # open http://localhost:8000
 ```
