@@ -5,7 +5,7 @@
  * Updating the app: change the version in V below whenever files were changed, so phones download the new files.
  * Files are served from the cache first and refreshed in the background (stale-while-revalidate).
  */
-const V='focus-v1';
+const V='focus-v2';
 const SHELL=['./','index.html','styles.css','app.js','lib.js','store.js','alert.js','icons.js','manifest.webmanifest',
   'fonts/doto-latin-700-normal.woff2','fonts/space-mono-latin-400-normal.woff2','fonts/space-mono-latin-700-normal.woff2',
   'icons/icon-192.png','icons/icon-512.png','icons/icon-maskable-512.png','icons/apple-touch-icon.png'];

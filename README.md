@@ -13,7 +13,7 @@ Pure black screen, white lines, and everything drawn in dots. In the middle is o
 - **One task at a time.** Start a task from your list. It can have a countdown (for example 45 minutes) or no timer at all. The title and note of the running task can be edited right on the main screen.
 - **Tasks with colors and notes.** Add tasks with a title, an optional note, a duration (`45`, or `1:30` for hours and minutes) and a color tag. Quick buttons set 25, 45, 60 or 90 minutes.
 - **Breaks.** One tap starts a break. Its length is a setting (5 to 30 minutes). When the break ends, you return to the task you left.
-- **Hold to confirm.** Actions that should not happen by accident, like completing a task or adding 5 minutes, need a 3-second hold. A ring of dots fills while you hold.
+- **Hold to confirm.** Actions that should not happen by accident, like completing a task or adding 5 minutes, need a 3-second hold. A ring of dots fills while you hold; if you let go too early, the app reminds you to hold.
 - **Paused and upcoming tasks.** Switching tasks asks whether to pause or complete the current one. Paused tasks keep the time they had left.
 - **History with focus time.** Completed tasks are listed by day with the time you actually spent. The clock screen shows how long you have focused today. History tasks can be added back to your list.
 - **Alerts and screen.** A soft bell and vibration when a timer ends (both can be turned off). The screen stays on while a task or break runs, so the timer is reliable.

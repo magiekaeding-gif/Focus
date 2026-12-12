@@ -192,6 +192,8 @@ function startHold(b,cb){
 function cancelHold(){clearTimeout(holdT);holdT=null;holdB?.classList.remove('holding');holdB=null}
 function wireHold(b,cb){
   b.addEventListener('pointerdown',e=>{if(e.button>0)return;e.preventDefault();startHold(b,cb)});
+  // released too early: remind the user what to do instead of printing "hold" under every button
+  ['pointerup','keyup'].forEach(ev=>b.addEventListener(ev,()=>{if(holdT)toast('Hold the button for 3 seconds.')}));
   ['pointerup','pointerleave','pointercancel','keyup','blur'].forEach(ev=>b.addEventListener(ev,cancelHold));
   b.addEventListener('keydown',e=>{if((e.key===' '||e.key==='Enter')&&!e.repeat){e.preventDefault();startHold(b,cb)}});
   b.addEventListener('contextmenu',e=>e.preventDefault());
@@ -202,7 +204,7 @@ function button(hold,label,icon,action,txt){
   b.setAttribute('aria-label',hold?`${label}, hold for 3 seconds`:label);
   b.innerHTML=(hold?ring():'')+(txt?`<span class="d">${txt}</span>`:ic(icon,'i o',28));
   if(hold)wireHold(b,action);else b.addEventListener('click',action);
-  const cap=document.createElement('span');cap.className='l';cap.innerHTML=hold?`${esc(label)}<br>hold`:esc(label);
+  const cap=document.createElement('span');cap.className='l';cap.textContent=label;
   w.append(b,cap);return w;
 }
 function renderButtons(){
