@@ -2,7 +2,7 @@
 
 A minimal focus timer with a task list, for studying and self-organized work. It runs in the browser, installs on a phone like a normal app, works offline and never sends your data anywhere.
 
-**Live app: https://magiekaeding-gif.github.io/focus/**
+**Live app: https://magiekaeding-gif.github.io/Focus/**
 
 ## What it looks like
 
